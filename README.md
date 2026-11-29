@@ -1,6 +1,6 @@
 # MiniSearch — Search Engine Backend
 
-MiniSearch is a Python-based search engine backend designed to search through a collection of text documents. It uses an inverted index to find relevant documents efficiently, supports OR and AND search modes, ranks results using term frequency, and includes basic typo correction.
+MiniSearch is a Python-based search engine backend designed to search through a collection of text documents. It uses an **inverted index** to find relevant documents efficiently, supports OR and AND search modes, ranks results using term frequency, and includes basic typo correction.
 
 The project is being developed as a first-semester B.Tech CSE Applied AI OJT project at Polaris School of Technology.
 
@@ -28,6 +28,7 @@ The project is being developed as a first-semester B.Tech CSE Applied AI OJT pro
 - Pandas for query-data analysis
 - NumPy for numerical analysis
 - Matplotlib for graph generation
+- `unittest` for automated testing
 
 ## Project Structure
 
@@ -37,7 +38,7 @@ MiniSearch/
 ├── data/
 │   ├── corpus/                         # Text document collection
 │   ├── manifest.csv                    # Document metadata
-│   └── index.json                       # Generated search index
+│   └── index.json                      # Generated search index
 │
 ├── reports/
 │   ├── term_frequency_analysis.csv
@@ -56,6 +57,7 @@ MiniSearch/
 │   ├── benchmark.py
 │   └── analyze.py
 │
+├── tests/                              # Automated tests
 ├── analysis_queries.txt
 ├── requirements.txt
 ├── API_CONTRACT.md
@@ -63,7 +65,7 @@ MiniSearch/
 └── README.md
 ```
 
-The `data/` directory contains the document collection and generated search index. These files are excluded from Git using `.gitignore`.
+The `data/` directory contains the document collection, metadata manifest, and generated search index. These files are excluded from Git using `.gitignore`. The dataset must be provided locally before building the index.
 
 ## Setup
 
@@ -91,7 +93,7 @@ data/
 └── manifest.csv
 ```
 
-The corpus should contain the `.txt` documents referenced by `manifest.csv`.
+The `corpus/` directory should contain the `.txt` documents referenced by `manifest.csv`.
 
 The dataset is not included in the Git repository.
 
@@ -190,11 +192,12 @@ It reports:
 - Number of indexed documents
 - Vocabulary size
 
-### Current Benchmark Results
+### Recorded Benchmark Results
 
-The current benchmark was performed using the 2,500-document corpus.
+The recorded benchmark was performed using the **2,500-document corpus**.
 
 **Environment:**
+
 - Python version: 3.12.8
 - Operating system: Windows 11
 - Total documents: 2,500
@@ -213,7 +216,7 @@ The current benchmark was performed using the 2,500-document corpus.
 
 The typo-correction query (`pythn`) had a higher average latency of 14.001 ms because it requires additional candidate comparisons.
 
-These measurements represent the tested 2,500-document dataset and environment.
+These measurements describe the tested dataset and environment; they should not be interpreted as guaranteed performance for other datasets or machines.
 
 ## Document-Frequency Analysis
 
@@ -226,7 +229,7 @@ It generates:
 
 The graph plots term rank against document frequency using logarithmic scales. NumPy is used to fit a trend line and calculate the R-squared value.
 
-### Current Analysis Results
+### Recorded Analysis Results
 
 | Metric | Result |
 |---|---:|
@@ -242,13 +245,13 @@ The negative slope indicates that document frequency generally decreases as term
 
 The project includes automated unit and API tests using Python's built-in `unittest` framework.
 
-Run the complete test suite using:
+Run the test suite using:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The latest recorded test run completed with **43 tests passing**.
+The latest recorded test run reported **43 passing tests**. Run the command above to verify the current state of the test suite.
 
 ## Current Development Status
 
@@ -274,7 +277,11 @@ The frontend is being developed separately by the other team member. Frontend-ba
 
 The search engine is implemented from scratch using Python rather than relying on existing full-text search engines such as Elasticsearch, Apache Lucene, or Whoosh.
 
-The current implementation uses a local text corpus and a JSON-based inverted index.
+The current implementation uses:
+
+- A local text corpus for document storage
+- A CSV manifest for document metadata
+- A JSON-based inverted index for search operations
 
 ## Team
 
