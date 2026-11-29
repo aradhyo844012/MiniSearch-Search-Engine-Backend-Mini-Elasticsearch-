@@ -100,9 +100,14 @@ class TestMiniSearchAPI(unittest.TestCase):
 
         try:
             with urlopen(url) as response:
-                body = json.loads(
-                    response.read().decode("utf-8")
-                )
+                raw_body = response.read().decode("utf-8")
+                content_type = response.headers.get("Content-Type", "")
+
+                if "application/json" in content_type:
+                    body = json.loads(raw_body)
+                else:
+                    body = raw_body
+
                 return response.status, body
 
         except HTTPError as error:
@@ -119,10 +124,9 @@ class TestMiniSearchAPI(unittest.TestCase):
         status, body = self.make_request("/")
 
         self.assertEqual(status, 200)
-        self.assertEqual(
-            body["message"],
-            "MiniSearch API is running"
-        )
+        self.assertIsInstance(body, str)
+        self.assertIn("<html", body.lower())
+        self.assertIn("minisearch", body.lower())
 
     def test_search_endpoint(self):
         status, body = self.make_request(
