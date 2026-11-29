@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from src.document_loader import load_documents
 from src.index_storage import INDEX_PATH, load_index, load_index_metadata
 from src.search_engine import search
+from src.supabase_client import test_supabase_connection
 
 
 # =========================================
@@ -290,6 +291,10 @@ class MiniSearchHandler(BaseHTTPRequestHandler):
 
                 self.handle_stats()
 
+            elif path == "/health/supabase":
+
+                self.handle_supabase_health()
+
             elif path.startswith("/doc/"):
 
                 doc_id = unquote(path[len("/doc/"):])
@@ -416,6 +421,34 @@ class MiniSearchHandler(BaseHTTPRequestHandler):
             )
 
     # -------------------------------------
+    # SUPABASE HEALTH CHECK
+    # -------------------------------------
+
+    def handle_supabase_health(self):
+
+        connected, message = test_supabase_connection()
+
+        if connected:
+
+            self.send_json(
+                200,
+                {
+                    "status": "ok",
+                    "supabase": "connected"
+                }
+            )
+
+        else:
+
+            self.send_json(
+                503,
+                {
+                    "status": "error",
+                    "supabase": "not_connected"
+                }
+            )
+
+    # -------------------------------------
     # DOCUMENT ENDPOINT
     # -------------------------------------
 
@@ -501,8 +534,9 @@ def start_server():
     print(f"Port:        {port}")
     print(f"Search API:  /search")
     print(f"Stats API:   /stats")
+    print(f"Supabase:    /health/supabase")
     print(f"Document:    /doc/1479")
-    print(f"Zipf Graph:  /reports/term_frequency_distribution.png")
+    print("Zipf Graph:  /reports/term_frequency_distribution.png")
     print()
     print("Press Ctrl+C to stop the server.")
     print()
