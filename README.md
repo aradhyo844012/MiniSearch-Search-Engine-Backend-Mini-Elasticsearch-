@@ -271,7 +271,6 @@ The backend currently includes:
 - Document-frequency analysis
 - Automated tests
 
-The frontend is being developed separately by the other team member. Frontend-backend API integration and final end-to-end testing are the next development steps.
 
 ## Project Constraints
 
